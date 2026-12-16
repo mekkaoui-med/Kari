@@ -6,7 +6,11 @@ create Table clients (
     nom varchar(20) not null ,
     prenom VARCHAR(20) not null ,
     telephone VARCHAR(50) ,
-    email varchar(50) not null 
+    email varchar(50) not null,
+    ville varchar(20) not null ,
+    date_permis date ,
+    source VARCHAR(50),
+    remarque VARCHAR(100)
 );
 
 create type reservation_status as ENUM (
@@ -52,13 +56,10 @@ create table reservations (
     caution_centimes int not null  check(caution_centimes between 0 and 500000) ,
     status reservation_status not null DEFAULT 'en_attente',
 
-    
-
-
     constraint fk_reservation_client
-    Foreign Key (id_client) REFERENCES clients(id) on delete restrict,
+    Foreign Key (id_client) REFERENCES clients(id) on delete CASCADE,
     constraint fk_reservation_vehicule
-    Foreign Key (vehicule_id) REFERENCES vehicules(id) on delete restrict,
+    Foreign Key (vehicule_id) REFERENCES vehicules(id) on delete CASCADE,
     constraint unique_client_date UNIQUE (id_client , date_debut)
 );
 
