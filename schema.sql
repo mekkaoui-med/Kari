@@ -5,7 +5,7 @@ create Table clients (
     id serial primary key,
     nom varchar(20) not null ,
     prenom VARCHAR(20) not null ,
-    telephone VARCHAR(50) ,
+    telephone VARCHAR(50) not null ,
     email varchar(50) not null,
     ville varchar(20) not null ,
     date_permis date ,
@@ -69,17 +69,17 @@ create table paiements (
     constraint fk_paiments_reservation Foreign Key (reservation_id) REFERENCES reservations(id),
     date_paiement date not null ,
     montant BIGINT not null check (montant > 0),
-    mode paiements_mode not null DEFAULT 'especes',
+    mode paiements_mode not null DEFAULT 'especes'
 );
 
 
 create table entretiens (
     id serial primary key ,
     vehicule_id int not null ,
-    constraint fk_entretiens_vehicules FOREIGN key (vehicule_id) REFERENCES vehicules(id) on delete RESTRICT,
+    constraint fk_entretiens_vehicules FOREIGN key (vehicule_id) REFERENCES vehicules(id) on delete CASCADE,
     type_entretien varchar(50) not null ,
     date_prevue date not null ,
-    date_realisee date not null ,
+    date_realisee date,
     cout_centimes int not null 
     check (cout_centimes >= 0),
     detail VARCHAR(50)
