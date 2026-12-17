@@ -1,14 +1,9 @@
-INSERT INTO clients (
-    nom,
-    prenom,
-    telephone,
-    email,
-    ville,
-    date_permis,
-    source,
-    remarque
-)
 
+
+INSERT INTO clients (
+    nom, prenom, telephone, email, ville,
+    date_permis, source, remarque
+)
 VALUES
 ('Alami', 'Youssef', '0612345678', 'youssef.alami@example.com', 'Casablanca', '2018-05-12', 'Facebook', 'Client regulier'),
 ('Bennani', 'Salma', '0623456789', 'salma.bennani@example.com', 'Rabat', '2020-09-20', 'Site web', 'Prefere les voitures automatiques'),
@@ -20,15 +15,11 @@ VALUES
 ('Berrada', 'Sara', '0689012345', 'sara.berrada@example.com', 'Oujda', '2022-04-25', 'Google', 'Location pour vacances');
 
 
+
+
 INSERT INTO vehicules (
-    immatriculation,
-    marque,
-    modele,
-    annee,
-    carburant,
-    couleur,
-    prix_jour_centimes,
-    kilometrage
+    immatriculation, marque, modele, annee,
+    carburant, couleur, prix_jour_centimes, kilometrage
 )
 VALUES
 ('12345-A-1', 'Dacia', 'Logan', 2022, 'Diesel', 'Blanc', 30000, 45000),
@@ -40,15 +31,13 @@ VALUES
 ('78901-G-7', 'Citroen', 'C3', 2020, 'Diesel', 'Gris', 60000, 78000),
 ('89012-H-8', 'Fiat', 'Tipo', 2022, 'Diesel', 'Noir', 55000, 51000);
 
+
+
+
 INSERT INTO reservations (
-    id_client,
-    vehicule_id,
-    creation_date,
-    date_debut,
-    date_fin,
-    prix_jour_centimes,
-    caution_centimes,
-    status
+    id_client, vehicule_id, creation_date,
+    date_debut, date_fin, prix_jour_centimes,
+    caution_centimes, status
 )
 VALUES
 (1, 1, '2026-12-16', '2026-12-20', '2026-12-25', 30000, 200000, 'confirmee'),
@@ -60,12 +49,11 @@ VALUES
 (7, 7, '2026-12-16', '2026-12-26', '2026-12-31', 60000, 500000, 'annulee'),
 (8, 8, '2026-12-16', '2027-01-02', '2027-01-07', 55000, 350000, 'confirmee');
 
+
+
+
 INSERT INTO paiements (
-    id ,
-    reservation_id ,
-    date_paiement,
-    montant,
-    mode
+    reservation_id, date_paiement, montant, mode
 )
 VALUES
 (1, '2026-12-17', 150000, 'especes'),
@@ -79,13 +67,12 @@ VALUES
 (8, '2026-12-17', 350000, 'carte_bancaire'),
 (8, '2026-12-18', 100000, 'virement');
 
+
+
+
 INSERT INTO entretiens (
-    vehicule_id,
-    type_entretien,
-    date_prevue,
-    date_realisee,
-    cout_centimes,
-    detail
+    vehicule_id, type_entretien, date_prevue,
+    date_realisee, cout_centimes, detail
 )
 VALUES
 (1, 'Vidange', '2026-12-20', '2026-12-18', 45000, 'Changement huile moteur'),

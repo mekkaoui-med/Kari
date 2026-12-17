@@ -45,13 +45,23 @@ SGBD choisi : *PostgreSQL 16.16*
 
 ![ERD](docs/ERD-KRAYA.webp)
 
-*Si une relation N:N apparaît entre client et véhicule, expliquez ici le rôle de la table pivot.*
+## Relation N:N entre client et véhicule : rôle de la table pivot
+
+Un client peut posséder ou utiliser plusieurs véhicules, et un véhicule peut être associé à plusieurs clients (copropriété, changement de propriétaire, location, etc.). Il s'agit donc d'une relation **N:N** (plusieurs-à-plusieurs).
+
+Une base de données relationnelle ne peut pas représenter directement ce type de relation avec une simple clé étrangère. On utilise donc une **table pivot** (ou table d'association), ici `client_vehicule`, qui la décompose en deux relations 1:N :
+
+- un client peut apparaître dans plusieurs lignes de la table pivot ;
+- un véhicule peut apparaître dans plusieurs lignes de la table pivot ;
+- chaque ligne relie **un** client à **un** véhicule.
 
 ## 4. Choix de modélisation (au moins 3, justifiés)
 
-1. **Choix :** … **Pourquoi :** …
-2. **Choix :** … **Pourquoi :** …
-3. **Choix :** … **Pourquoi :** …
+1. **Choix :*Foreign key * … **Pourquoi :* Une **clé étrangère** est une colonne (ou un groupe de colonnes) qui référence la clé primaire d'une autre table. Elle garantit l'**intégrité référentielle** : on ne peut pas faire référence à une ligne qui n'existe pas.
+* …
+2. **Choix :*check constraint * … **Pourquoi :*Les contraintes `CHECK` garantissent la cohérence des données **directement dans la base**, quelle que soit l'application qui y accède.
+* …
+3. **Choix :* * … **Pourquoi :** …
 
 ## 5. Contraintes d'intégrité
 
